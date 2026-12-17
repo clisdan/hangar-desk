@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f6fa">
+<title>Hangar Desk · MRO Assistant</title>
+<style>
+:root{font-family:Inter,system-ui,sans-serif;color:#18233d;background:#f5f6fa;--muted:#58647b;--line:#e1e6ef;--brand:#155ca8;--navy:#182445}
+*{box-sizing:border-box}
+body{margin:0}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #8593ff;outline-offset:3px}
+header{height:72px;background:white;border-bottom:1px solid var(--line)}
+.header-inner,main,footer{width:min(100% - 40px,1140px);margin-inline:auto}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:100%;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:790;letter-spacing:-.03em;font-size:21px}
+.mark{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:var(--brand);color:white;font-size:21px}
+.header-button,.chip,.result-button,.close{border:1px solid var(--line);border-radius:9px;background:white;color:var(--navy);padding:9px 13px;font-weight:650}
+.header-button:hover,.chip:hover,.result-button:hover,.close:hover{border-color:#9ba9ef;color:var(--brand)}
+main{padding:32px 0 22px}
+.hero{background:linear-gradient(115deg,#182445 10%,#253976 76%,#35499c);border-radius:20px;padding:38px 36px;color:white;box-shadow:0 12px 25px #19234b15}
+.hero h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.055em;line-height:1.1;margin:0 0 12px}
+.hero p{color:#e0e7ff;margin:0 0 23px;line-height:1.5}
+form{display:flex;gap:8px;background:white;padding:6px;border-radius:12px;max-width:780px}
+input{min-width:0;width:100%;padding:11px 10px;border:0;border-radius:7px;color:#18233d;background:white}
+.submit{border:0;border-radius:8px;background:var(--brand);color:white;padding:10px 17px;font-weight:700}
+.examples{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+.chip{font-size:13px}
+.hero .chip{background:#ffffff10;border:1px solid #ffffff45;color:white}
+.hero .chip:hover{background:#ffffff25}
+.workspace{padding-top:29px}
+.workspace h2{font-size:21px;letter-spacing:-.025em;margin:0 0 6px}
+.workspace p{margin:0;color:var(--muted);line-height:1.5}
+#actions{display:flex;gap:8px;flex-wrap:wrap}
+#actions:not(:empty){margin-top:12px}
+.answer{background:white;border:1px solid var(--line);border-radius:13px;margin-top:15px;padding:17px}
+.answer ul{padding-left:22px;margin-bottom:0}
+.answer li{margin:8px 0}
+.answer a{color:var(--brand)}
+#results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}
+.card{border:1px solid var(--line);background:white;border-radius:13px;padding:17px;display:flex;flex-direction:column;align-items:flex-start}
+.meta{font-size:12px;font-weight:700;color:var(--brand);line-height:1.45;overflow-wrap:anywhere}
+.card h3{margin:7px 0;font-size:17px;letter-spacing:-.015em}
+.card p{font-size:14px;margin-bottom:14px}
+.result-button{margin-top:auto;font-size:13px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:16px 0 25px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+dialog{border:1px solid var(--line);border-radius:15px;width:min(100% - 32px,560px);padding:23px;color:var(--navy)}
+dialog::backdrop{background:#172344a8}
+.dialog-heading{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.dialog-heading h2{margin:0 0 8px}
+dialog p{line-height:1.5}
+dialog ul{line-height:1.65;padding-left:22px}
+.dialog-note{border-top:1px solid var(--line);padding-top:13px;color:var(--muted);font-size:13px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:580px){.header-inner,main,footer{width:calc(100% - 24px)}main{padding-top:16px}.hero{padding:24px 16px}.brand{font-size:18px}.header-button{font-size:13px;padding:8px}#results{grid-template-columns:1fr}}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(110deg,#102340,#123d61);border-radius:16px}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(#95e0ff16 1px,transparent 1px),linear-gradient(90deg,#95e0ff16 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(90deg,transparent 38%,black);z-index:-2}
+.airframe{position:absolute;right:0;top:-12%;height:130%;width:33%;transform:rotate(28deg);color:#78d9fa80;z-index:-1}
+#search-form{max-width:795px}
+select{font:inherit;font-size:14px;font-weight:650;border:0;border-right:1px solid var(--line);padding:0 10px;color:var(--navy);background:white;max-width:36%}
+.toolbar,.dialog-controls{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.toolbar button{flex:none}
+.card{padding:20px;position:relative;transition:border-color .15s}
+.card:hover,.card:target{border-color:#6592c1}
+.card:target{box-shadow:0 0 0 3px #6592c130}
+.card .meta{display:flex;align-items:center;justify-content:space-between;width:100%;gap:6px;color:var(--muted)}
+.owner{background:#e5f5f4;color:#116861;padding:4px 8px;border-radius:5px}
+.card h3{margin-top:14px}
+.result-button{color:var(--brand);border:0;padding:6px 0}
+.result-button:after{content:"";position:absolute;inset:0}
+#document-fields{display:grid;gap:12px}
+#document-fields label{display:block;font-size:14px;font-weight:650;break-inside:avoid}
+textarea,.printed{width:100%;margin-top:5px;padding:8px;border:1px solid #bcc9d9;border-radius:6px;font:400 15px/1.4 system-ui;color:inherit;resize:vertical;display:block}
+.printed{display:none;white-space:pre-wrap;overflow-wrap:anywhere;min-height:60px}
+.draft-note{font-size:13px;color:var(--muted)}
+#related button{display:block;margin:7px 0;color:var(--brand);text-align:left}
+@media(min-width:970px){#results{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:800px){.airframe{opacity:.3}#search-form{flex-wrap:wrap}select{width:100%;max-width:none;border:0;border-bottom:1px solid var(--line);padding:10px}#query{flex:1}.toolbar{align-items:flex-start}.toolbar button{padding:8px}}
+@media print{
+  body:has(dialog[open])>:not(dialog),dialog button,.draft-note,#related,textarea{display:none!important}
+  html,body,dialog[open]{background:white!important;position:static!important;overflow:visible!important;height:auto!important;max-height:none!important;width:100%;max-width:none;border:0;margin:0;padding:0}
+  dialog::backdrop{background:transparent}
+  .printed{display:block}
+  .dialog-note{font-weight:bold;color:black}
+}
+.conversation{margin-bottom:20px;max-height:220px;overflow:auto;display:grid;gap:8px}
+.conversation:empty{display:none}
+.conversation p{justify-self:start;padding:9px 14px;background:#e5edf6;border-radius:12px 12px 12px 2px;font-size:14px;max-width:85%;overflow-wrap:anywhere;color:#213c59}
+.conversation .question{justify-self:end;color:white;background:#155ca8;border-radius:12px 12px 2px 12px}
+#reply{max-width:none;border:1px solid #94acc6;margin-top:16px;box-shadow:0 2px 6px #1723440a}
+#reply[hidden]{display:none}
+#reply input{font-size:16px}
+.feedback{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:14px}
+.feedback:empty{display:none}
+.answer .result-button{position:relative}
+#search-mode{font-size:13px;color:#37657a;margin-top:6px}
+#search-mode:empty{display:none}
+footer button{border:0;background:none;text-decoration:underline;color:inherit;padding:0}
+@media(max-width:580px){.toolbar{flex-wrap:wrap}#reply .submit{padding-inline:12px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="brand"><span class="mark" aria-hidden="true">✈</span>Hangar Desk</div>
+    <button class="header-button" id="browse" type="button">All documents</button>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <svg class="airframe" viewBox="0 0 360 360" fill="none" stroke="currentColor" aria-hidden="true">
+      <circle cx="180" cy="180" r="154" stroke-dasharray="5 6"/><path d="M0 180H360M180 0V360" stroke-dasharray="8 4"/>
+      <path id="wing" d="M180 12Q166 19 166 56V123L16 207V222L166 182L171 281L117 319V328L176 312L180 338M166 123V182M96 162V140Q85 135 74 140V174M74 150H96M169 48Q174 43 180 43M34 211L166 165M173 286L176 312"/>
+      <use href="#wing" transform="translate(360 0) scale(-1 1)"/>
+    </svg>
+    <h1 id="hero-title">Find the right MRO form</h1>
+    <p>Describe what happened or enter a form number. Search runs on this PC.</p>
+    <form id="search-form">
+      <select id="department" aria-label="Department"><option value="">All departments</option></select>
+      <label class="sr-only" for="query">Form search</label>
+      <input id="query" type="search" placeholder="What happened?" maxlength="240">
+      <button class="submit">Search</button>
+    </form>
+    <div class="examples" aria-label="Example searches">
+      <button class="chip" type="button" data-query="Which form do I use to return a component?">Return a component</button>
+      <button class="chip" type="button" data-query="We ordered five units but only received three.">Short delivery</button>
+      <button class="chip" type="button" data-query="Someone almost got injured in the hangar today.">Close call</button>
+      <button class="chip" type="button" data-query="The aircraft is grounded waiting for a spare part.">Grounded aircraft</button>
+      <button class="chip" type="button" data-query="HD-AC-001 Rev 1">Look up a revision</button>
+    </div>
+  </section>
+  <section class="workspace" aria-labelledby="heading">
+    <div id="conversation" class="conversation" aria-label="Recent messages" role="log"></div>
+    <div class="toolbar"><div role="status" aria-atomic="true"><h2 id="heading"></h2><p id="status"></p><p id="search-mode"></p></div><button class="chip" id="clear" hidden>New search</button></div>
+    <div id="actions"></div>
+    <form id="reply" hidden>
+      <input aria-label="Follow-up question" maxlength="240" required placeholder="Add details or ask a follow-up">
+      <button class="submit">Send</button>
+    </form>
+    <div id="results"></div>
+    <div class="feedback" id="feedback"></div>
+    <section class="answer" id="answer" aria-labelledby="answer-heading" hidden>
+      <h2 id="answer-heading">Answer from matching forms</h2>
+      <button class="result-button" id="generate" type="button">Generate answer</button>
+      <p id="answer-text" role="status"></p>
+      <ul id="sources" aria-label="Answer sources"></ul>
+    </section>
+  </section>
+</main>
+<footer><span>Fictional training documents · v0.3</span><button id="feedback-export">Export local feedback</button></footer>
+<dialog id="preview" aria-labelledby="document-title">
+  <div class="dialog-heading"><h2 id="document-title"></h2><form method="dialog"><button class="close">Close</button></form></div>
+  <div id="document-meta" class="meta"></div>
+  <p id="document-purpose"></p>
+  <div id="document-fields"></div>
+  <p class="dialog-note">Training sample only · Not approved for operational use.</p>
+  <div class="dialog-controls"><button class="submit" id="print">Print / Save PDF</button><button class="chip" id="discard">Clear entries</button></div>
+  <p class="draft-note">Entries stay in this tab until you reload. Use fictional data only.</p>
+  <div id="related"></div>
+</dialog>
+<script src="/catalog.js" defer></script>
+<script src="/app.js" defer></script>
+</body>
+</html>
+
+

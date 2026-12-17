@@ -1,0 +1,26 @@
+# Hangar Desk settings. Edit with Notepad, save, then start Hangar Desk again.
+# Lines starting with # are notes and are ignored.
+
+# Which AI writes the answers:
+#   local  = Ollama on this computer (nothing leaves this PC)
+#   online = an online AI service with an API key (your question and the
+#            matching form excerpts are sent to that service)
+#   off    = no AI answers, search only
+ai = off
+
+# --- Local (Ollama) ---
+# Leave blank to use the first model downloaded in the Ollama app,
+# or type a model name exactly as Ollama shows it.
+local_model =
+
+# --- Online (any OpenAI-compatible service) ---
+# api_url examples:
+#   OpenAI:      https://api.openai.com/v1
+#   OpenRouter:  https://openrouter.ai/api/v1
+#   Groq:        https://api.groq.com/openai/v1
+#   Mistral:     https://api.mistral.ai/v1
+# api_model is the model name from your provider's website.
+# The key is stored in this file as plain text. Do not share this file.
+api_url =
+api_key =
+api_model =

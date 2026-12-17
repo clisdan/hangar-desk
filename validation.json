@@ -1,0 +1,17 @@
+[
+  {"question": "The torque wrench I signed out this morning has vanished from my toolbox and I've searched the whole bay", "id": "HD-TC-004"},
+  {"question": "Someone left a puddle of hydraulic fluid by the stairs to the mezzanine and people keep walking through it", "id": "HD-SF-037"},
+  {"question": "A pallet fell off the forklift right next to me, nobody was injured but it was really close", "id": "HD-SF-038"},
+  {"question": "My new starter can't log into the planning system yet, how do we get her set up with a role?", "id": "HD-IT-053"},
+  {"question": "The shared printer by the crew room keeps jamming and printing blank pages", "id": "HD-IT-055"},
+  {"question": "The supplier needs us to send the old unit back by Friday under the exchange agreement", "id": "HD-LG-063"},
+  {"question": "Our customer wants us to add a cabin refurbishment on top of what was originally agreed", "id": "HD-CM-043"},
+  {"question": "I booked eight hours to the wrong aircraft job on Tuesday's timesheet", "id": "HD-PC-046"},
+  {"question": "The roller door on bay 3 won't close properly and it's freezing in here", "id": "HD-FC-049"},
+  {"question": "There's no logbook history for this asset between 2015 and 2017, who should look into that?", "id": "HD-RC-027"},
+  {"question": "We need to get a crate to a repair station in Germany by courier next week", "id": "HD-LG-033"},
+  {"question": "The pallet of filters we got today was only half of what we ordered", "id": "HD-ST-009"},
+  {"question": "Can I get a copy of the certificate from the human factors course I attended last spring?", "id": "HD-TR-019"},
+  {"question": "Two of the night shift engineers called in sick and we can't cover the borescope work", "id": "HD-PC-048"},
+  {"question": "I'd like to put forward an idea to Engineering for a better way to route the wiring harness checks", "id": "HD-EN-023"}
+]
